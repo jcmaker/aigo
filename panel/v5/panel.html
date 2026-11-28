@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>AIGO A2 판넬 v5 · 2026학년도 GTEC Design &amp; Engineering Fair</title>
+<!-- A2 세로 420×594mm = 1587×2245px(96dpi). 인쇄는 panel-v5.png가 아니라 이 파일을 PDF로 저장해 쓰는 것을 권장 (panel/README.md 참고) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'Noto Sans KR',sans-serif;color:#111111;word-break:keep-all;overflow-wrap:break-word}
+h2,h3,p{margin:0}
+h2,.tw-b{text-wrap:balance}
+p{text-wrap:pretty}
+h2,.trim{text-box:trim-both cap alphabetic}
+.mono{font-family:'IBM Plex Mono',monospace;font-feature-settings:"tnum"}
+.sec{border-top:3px solid #111111;padding-top:20px;display:flex;flex-direction:column;gap:18px}
+.sh{display:flex;align-items:baseline;gap:16px}
+.sh .n{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;color:#EC362F}
+.sh h2{font-size:32px;font-weight:900;letter-spacing:-0.01em}
+.row{display:grid;border-top:1px solid #CFCFCC;padding:10px 0}
+.row:last-child{border-bottom:1px solid #CFCFCC}
+[data-g]:last-child{border-bottom:0}
+.ph{background:#EEEEEB;position:relative}
+.ph p{position:absolute;left:16px;bottom:14px;font-size:16px;color:#6B6B68}
+.ph .tag{position:absolute;left:16px;top:14px;bottom:auto;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.08em;color:#8A8A86}
+a{color:#111111}
+</style>
+<style>@page{size:420mm 594mm;margin:0}</style>
+</head>
+<body>
+<div style="width:1587px;height:2245px;box-sizing:border-box;padding:56px 72px 48px;background:#FFFFFF;display:flex;flex-direction:column;gap:26px;overflow:hidden">
+
+<!-- HEADER + HERO -->
+<div style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;border-bottom:1px solid #111111">
+<p style="font-size:19px;font-weight:700">2026학년도 GTEC Design &amp; Engineering Fair</p>
+<p style="font-size:19px;color:#55554F">경기과학기술대학교 디자인공학과</p>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 680px;gap:56px">
+<div style="display:flex;flex-direction:column;justify-content:space-between;gap:28px">
+<div style="display:flex;flex-direction:column;gap:22px">
+<img src="../assets/aigo-logo.png" alt="AIGO 로고" style="height:104px;width:auto;align-self:flex-start">
+<p class="trim tw-b" style="font-size:44px;font-weight:900;letter-spacing:-0.02em;line-height:1.2;margin-top:6px">AI기반 지능형 교통사고 분석 시스템</p>
+</div>
+<p class="tw-b" style="font-size:31px;font-weight:700;line-height:1.42;letter-spacing:-0.01em">블랙박스 영상을 AI가 분석해 <span style="color:#EC362F">예상 과실 범위, 근거 장면, 타임라인</span>을 앱으로 전달합니다</p>
+<div style="display:flex;flex-direction:column;gap:10px;border-top:1px solid #CFCFCC;padding-top:16px">
+<p style="font-size:26px;font-weight:900">AIGO팀</p>
+<p style="font-size:20px;font-weight:500">조준형 채현수 최혜지 김채현 최재혁</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div class="ph" style="height:400px"><p class="tag">PHOTO</p><p>단말기 실물 대표 사진 (원본 수령 후 교체, 300dpi)</p></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px"><p style="font-size:20px;font-weight:700">AIGO 전용 블랙박스 단말기 (DashPi)</p><p class="mono" style="font-size:18px;font-weight:500;white-space:nowrap">145 × 95 × 33 mm</p></div>
+</div>
+</div>
+</div>
+
+<!-- ROW 1: 01 | 02 -->
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:64px">
+<div class="sec">
+<div class="sh"><span class="n">01</span><h2>배경 및 목적</h2></div>
+<p class="tw-b" style="font-size:26px;font-weight:900;line-height:1.38;letter-spacing:-0.01em">블랙박스는 기록에서 멈추고,<br>사고 이후는 운전자 몫입니다</p>
+<div>
+<div class="row" style="grid-template-columns:34px 150px 1fr;align-items:baseline"><p class="mono" style="font-size:18px;font-weight:600;color:#EC362F">1</p><p style="font-size:20px;font-weight:700">직접 찾는 영상</p><p style="font-size:20px;line-height:1.45">수많은 파일에서 사고 장면을 찾아 스스로 판단합니다</p></div><div class="row" style="grid-template-columns:34px 150px 1fr;align-items:baseline"><p class="mono" style="font-size:18px;font-weight:600;color:#EC362F">2</p><p style="font-size:20px;font-weight:700">정보 비대칭</p><p style="font-size:20px;line-height:1.45">사고 분석 정보가 보험사와 전문가에게 몰려 있습니다</p></div><div class="row" style="grid-template-columns:34px 150px 1fr;align-items:baseline"><p class="mono" style="font-size:18px;font-weight:600;color:#EC362F">3</p><p style="font-size:20px;font-weight:700">반복되는 보고</p><p style="font-size:20px;line-height:1.45">렌터카와 법인은 사고마다 영상을 찾아 보고합니다</p></div>
+</div>
+<p style="font-size:20px;line-height:1.55"><b style="color:#EC362F">목표</b>&nbsp; 사고 직후 운전자가 자기 사고를 바로 이해하고 대응하도록 돕습니다.</p>
+</div>
+<div class="sec">
+<div class="sh"><span class="n">02</span><h2>주요 구성요소 및 작동원리</h2></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;border-bottom:1px solid #CFCFCC"><div style="border-top:1px solid #CFCFCC;padding:10px 0;display:flex;flex-direction:column;gap:4px"><p class="mono" style="font-size:18px;font-weight:600">Raspberry Pi 5</p><p style="font-size:19px;color:#55554F">제어, 영상 저장</p></div><div style="border-top:1px solid #CFCFCC;padding:10px 0;display:flex;flex-direction:column;gap:4px"><p class="mono" style="font-size:18px;font-weight:600">Camera Module 3</p><p style="font-size:19px;color:#55554F">주행 영상 녹화</p></div><div style="border-top:1px solid #CFCFCC;padding:10px 0;display:flex;flex-direction:column;gap:4px"><p style="font-size:20px;font-weight:700">5인치 터치 디스플레이</p><p style="font-size:19px;color:#55554F">상태 표시, 사고 버튼</p></div><div style="border-top:1px solid #CFCFCC;padding:10px 0;display:flex;flex-direction:column;gap:4px"><p style="font-size:20px;font-weight:700">3T 아크릴, PLA</p><p style="font-size:19px;color:#55554F">하우징</p></div></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding-top:4px">
+<div style="position:absolute;left:9px;right:calc(20% - 3px);top:13px;height:2px;background:#111111"></div>
+<div style="display:flex;flex-direction:column;gap:10px;position:relative"><div style="width:18px;height:18px;border-radius:50%;background:#FFFFFF;border:2px solid #111111;box-sizing:border-box"></div><p style="font-size:20px;font-weight:700;color:#111111">주행 녹화</p><p style="font-size:17px;line-height:1.45;color:#55554F">2초 단위로 저장</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;position:relative"><div style="width:18px;height:18px;border-radius:50%;background:#EC362F"></div><p style="font-size:20px;font-weight:700;color:#EC362F">사고 버튼</p><p style="font-size:17px;line-height:1.45;color:#111111">사고 전 30초,<br>후 15초 저장</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;position:relative"><div style="width:18px;height:18px;border-radius:50%;background:#FFFFFF;border:2px solid #111111;box-sizing:border-box"></div><p style="font-size:20px;font-weight:700;color:#111111">서버 업로드</p><p style="font-size:17px;line-height:1.45;color:#55554F">위·변조 확인</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;position:relative"><div style="width:18px;height:18px;border-radius:50%;background:#FFFFFF;border:2px solid #111111;box-sizing:border-box"></div><p style="font-size:20px;font-weight:700;color:#111111">AI 분석</p><p style="font-size:17px;line-height:1.45;color:#55554F">충돌 순간 찾기</p></div>
+<div style="display:flex;flex-direction:column;gap:10px;position:relative"><div style="width:18px;height:18px;border-radius:50%;background:#111111"></div><p style="font-size:20px;font-weight:700;color:#111111">앱 리포트</p><p style="font-size:17px;line-height:1.45;color:#55554F">푸시 알림, PDF</p></div>
+</div>
+</div>
+</div>
+
+<!-- 03 -->
+<div class="sec">
+<div class="sh"><span class="n">03</span><h2>제작 과정</h2></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px">
+<div style="display:flex;flex-direction:column;gap:10px"><div class="ph" style="height:120px"><p class="tag">PHOTO</p><p>3D 모델링 이미지</p></div><p style="font-size:21px;font-weight:700;margin-top:4px"><span class="mono" style="font-size:17px;font-weight:600;color:#8A8A86;margin-right:10px">01</span>3D 설계</p><p style="font-size:19px;line-height:1.45">Inventor로 부품 배치, 간섭, 방열 검토</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="ph" style="height:120px"><p class="tag">PHOTO</p><p>가공, 조립 사진</p></div><p style="font-size:21px;font-weight:700;margin-top:4px"><span class="mono" style="font-size:17px;font-weight:600;color:#8A8A86;margin-right:10px">02</span>가공, 조립</p><p style="font-size:19px;line-height:1.45">3D 프린팅, 레이저 커팅, 볼트 체결</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="ph" style="height:120px"><p class="tag">PHOTO</p><p>AI 분석 화면</p></div><p style="font-size:21px;font-weight:700;margin-top:4px"><span class="mono" style="font-size:17px;font-weight:600;color:#8A8A86;margin-right:10px">03</span>AI 개발</p><p style="font-size:19px;line-height:1.45">차량·사람 추적 후 기준표 대조</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="ph" style="height:120px"><p class="tag">PHOTO</p><p>고카트 장착 사진</p></div><p style="font-size:21px;font-weight:700;margin-top:4px"><span class="mono" style="font-size:17px;font-weight:600;color:#8A8A86;margin-right:10px">04</span>작동 시험</p><p style="font-size:19px;line-height:1.45">단말기 → 서버 → 앱 연동 확인</p></div>
+</div>
+<div style="display:grid;grid-template-columns:150px 1fr;align-items:baseline;border-top:1px solid #CFCFCC;padding-top:14px"><p class="mono" style="font-size:18px;font-weight:600">v1 → v2</p><p style="font-size:20px;line-height:1.5">AI 연산 보드를 쌓은 큐브형에서 분석을 서버로 옮기고, 부품 4개를 케이블 없이 연결해 두께를 33mm로 줄였습니다.</p></div>
+</div>
+
+<!-- 04 -->
+<div class="sec">
+<div class="sh"><span class="n">04</span><h2>최종 결과물</h2></div>
+<div style="display:grid;grid-template-columns:610px minmax(0,1fr);gap:48px;align-items:start">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:10px"><img src="../assets/app-home.png" alt="AIGO 앱 홈 화면" style="width:100%;height:auto;aspect-ratio:780/1688;border-radius:20px;border:1.5px solid #111111;box-sizing:border-box;display:block"><p style="font-size:18px;font-weight:700">홈, 영상 선택</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><img src="../assets/app-report.png" alt="AIGO 분석 리포트 화면" style="width:100%;height:auto;aspect-ratio:780/1688;border-radius:20px;border:1.5px solid #111111;box-sizing:border-box;display:block"><p style="font-size:18px;font-weight:700">리포트, 예상 과실 범위</p></div>
+<div style="display:flex;flex-direction:column;gap:10px"><img src="../assets/app-scene.png" alt="AIGO 사고 현장 모드 화면" style="width:100%;height:auto;aspect-ratio:780/1688;border-radius:20px;border:1.5px solid #111111;box-sizing:border-box;display:block"><p style="font-size:18px;font-weight:700">사고 현장 모드</p></div>
+</div>
+<div>
+<div class="row" style="grid-template-columns:120px 1fr;align-items:baseline"><p style="font-size:20px;font-weight:700">리포트</p><p style="font-size:20px;line-height:1.5">AI 요약, 관련 법규, 초 단위 타임라인, 예상 과실 범위(참고)</p></div>
+<div class="row" style="grid-template-columns:120px 1fr;align-items:baseline"><p style="font-size:20px;font-weight:700">단말기 없이</p><p style="font-size:20px;line-height:1.5">블랙박스 영상을 앱이나 웹에 올리면 같은 AI로 분석합니다<br><span class="mono" style="font-size:18px">aigo.up.railway.app</span></p></div>
+<div class="row" style="grid-template-columns:120px 1fr;align-items:baseline"><p style="font-size:20px;font-weight:700">운영 원칙</p><p style="font-size:20px;line-height:1.5">과실은 범위로 표시하고, 모든 판단에 영상 시각을 붙이고, 영상으로 알 수 없으면 "확인 불가"로 둡니다</p></div>
+<div class="row" style="grid-template-columns:120px 1fr;align-items:baseline"><p style="font-size:20px;font-weight:700">검증</p><p style="font-size:20px;line-height:1.5">단말기 → 서버 → 앱 전 과정 연동 확인(2026.11), 앱 자동 테스트 108개 통과</p></div>
+<div class="row" style="grid-template-columns:120px 1fr;align-items:baseline"><p style="font-size:20px;font-weight:700">다음 단계</p><p style="font-size:20px;line-height:1.5">가속도 센서 기반 자동 사고 감지, 렌터카 시범 운영(PoC)</p></div>
+</div>
+</div>
+</div>
+
+<!-- 성과 + QR -->
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:64px;border-top:3px solid #111111;padding-top:20px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:22px;font-weight:900">특허 출원</p>
+<p style="font-size:19px;line-height:1.45">AI 기반의 사고 대응 주행영상 저장 시스템<br><span class="mono" style="font-size:16px;color:#55554F">10-2026-0127370 · 2026.07.10</span></p>
+<p style="font-size:19px;line-height:1.45">차량용 사고 대응 보조 장치<br><span class="mono" style="font-size:16px;color:#55554F">10-2026-0151222 · 2026.08.12</span></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:22px;font-weight:900">수상</p>
+<p style="font-size:19px;line-height:1.45">2026 AI기반 경기도형 로컬크리에이터 실전창업 경진대회 <b>대상</b><br><span style="font-size:16px;color:#55554F">경기과학기술대학교 총장상</span></p>
+<p style="font-size:19px;line-height:1.45">2026 경기도 지산학 미래성장페어 창업아이디어 경진대회 <b>대상</b><br><span style="font-size:16px;color:#55554F">경기도경제과학진흥원장상</span></p>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div style="display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:auto;padding-top:16px;border-top:1px solid #111111">
+<p style="font-size:17px;color:#55554F">※ 예상 과실 범위는 AI가 낸 참고 추정치이며 법적 판단이 아닙니다.</p>
+<img src="../assets/anchor-logo.png" alt="경기과학기술대학교 앵커 사업단 로고" style="height:46px;width:auto">
+</div>
+
+</div>
+</body>
+</html>
