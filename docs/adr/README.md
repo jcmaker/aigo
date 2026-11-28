@@ -65,3 +65,5 @@ ADR(Architecture Decision Record)은 "무엇을, 왜, 누가 바꿨는지" 남�
 | [0043](0043-app-analyses-bulk-delete.md) | 내 분석에서 ⋯로 여러 개를 골라 지우거나 탭의 분석을 모두 지우고, "진행 중" 탭을 뺀다 | 제안 | 최혜지, Claude(AI) | 2026-11-23 |
 | [0044](0044-app-report-menu-after-analysis.md) | 분석 화면의 ⋯는 분석이 끝난 뒤에만 보인다 | 제안 | 최혜지, Claude(AI) | 2026-11-23 |
 | [0045](0045-app-failure-text-tone.md) | 분석 실패 안내 문구를 "~어요"로 맞춘다 | 제안 | 최혜지, Claude(AI) | 2026-11-23 |
+| [0046](0046-panel-a2-gtec-fair.md) | GTEC 전시 A2 판넬을 `panel/`에 두고, 판넬 문구·디자인 결정(AIGO 표기, 과실 범위, 검정·빨강)을 기록한다 | 채택 | 조준형, Claude(AI) | 2026-11-29 |
+| [0047](0047-panel-v6-betterposter.md) | 전시 판넬을 #betterposter 구성(v6)으로 바꾼다: 핵심 문장과 증거가 판넬의 약 45%, 01~04는 짧게, 나머지는 오른쪽 칸으로 | 채택 | 조준형, Claude(AI) | 2026-11-29 |
