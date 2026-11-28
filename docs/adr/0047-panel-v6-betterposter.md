@@ -3,7 +3,7 @@
 - 상태: 채택
 - 날짜: 2026-11-29
 - 변경 작업자: 조준형 (jcmaker), Claude(AI)
-- 관련 PR: (올린 뒤 적음)
+- 관련 PR: #106
 
 ## 작업 내용
 - `panel/v6/panel.html`, `panel/v6/panel-v6.png`를 추가하고 현재 판넬을 v6로 바꿨다. v5(`panel/v5/`)는 비교용으로 남겼다.
