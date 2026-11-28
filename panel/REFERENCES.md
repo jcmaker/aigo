@@ -17,7 +17,7 @@
 |---|---|---|
 | [Purdue ECE 477 포스터 가이드](https://engineering.purdue.edu/ece477/Course/Assignments/Guidelines/poster_info.html) | 시각 자료는 많이, 글은 적게. 모든 세부를 넣지 않음. 빨강·노랑·주황을 많이 쓰면 멀리서 읽기 어려움. 약 1.2 m 뒤에서 읽히는지 확인 | 빨강은 강조 몇 곳에만. 출력 후 거리 확인을 남은 일에 넣음 |
 | [WSU Senior Design 포스터 가이드](https://school.eecs.wsu.edu/?p=10437) | 가장 중요한 메시지는 위쪽 가운데, 눈에 띄는 이미지는 세로 중앙 근처. 문제 → 해결 → 결과 순서. 축소 출력으로 교정 | 핵심 문장을 머리글에 크게. 문제(01) → 해결(02) → 결과(04) 순서 유지 |
-| [University of Iowa Design Center: 읽히는 포스터 만들기](https://designcenter.uiowa.edu/node/206) | 핵심 메시지 1 ~ 2개만 가장 크게. 색은 2 ~ 4개, 빨강·초록 함께 쓰지 않기. 고해상도 이미지만. 더 볼 곳으로 연결 | 색 3개(검정, 흰색, 빨강). 웹 주소를 글자로 표기(학교 공지로 QR은 쓰지 않음) |
+| [University of Iowa Design Center: 읽히는 포스터 만들기](https://designcenter.uiowa.edu/node/206) | 핵심 메시지 1 ~ 2개만 가장 크게. 색은 2 ~ 4개, 빨강·초록 함께 쓰지 않기. 고해상도 이미지만. 더 볼 곳으로 연결 | 색 3개(검정, 흰색, 빨강). 웹 주소를 글자로 표기(QR은 BRIEF C4 확인 전까지 넣지 않음) |
 | [NAU CS486 캡스톤 포스터 가이드](https://www.cefns.nau.edu/~edo/Classes/CS486_WWW/Docs/Guidelines/design_conf_poster.html) | 눈에 띄게, 사진 위주로. 빽빽한 글로 덮지 않기 | 문단 대신 한 줄 항목, 30초 분량으로 축소 |
 
 ## 3. 제품·산업디자인 판넬 원칙
