@@ -1,6 +1,6 @@
 # AIGO 전시 판넬 (A2)
 
-2026학년도 **GTEC Design & Engineering Fair**에 거는 AIGO 작품 판넬입니다.
+AIGO 작품 판넬입니다. 현재 버전 v7은 **2026 AI 창업 · 드론 아이디어 경진대회**용이고, v6까지는 2026학년도 GTEC Design & Engineering Fair용입니다.
 
 | 항목 | 내용 |
 |---|---|
@@ -9,16 +9,18 @@
 | 팀 | AIGO팀 · 경기과학기술대학교 디자인공학과 |
 | 요청 | 채현수 (2026-11-29) |
 | 마감 | 2026-12-01(화) 발표 전 |
-| 현재 버전 | **v6** (#betterposter 구성). v5는 비교용으로 남겨 둠 |
-| 결정 기록 | [ADR 0046](../docs/adr/0046-panel-a2-gtec-fair.md), [ADR 0047](../docs/adr/0047-panel-v6-betterposter.md) |
+| 현재 버전 | **v7** (창업 대회 혼합안). v5, v6은 비교용으로 남겨 둠 |
+| 결정 기록 | [ADR 0046](../docs/adr/0046-panel-a2-gtec-fair.md), [ADR 0047](../docs/adr/0047-panel-v6-betterposter.md), [ADR 0048](../docs/adr/0048-panel-v7-startup-mix.md)(v7은 앞 결정과 BRIEF 규칙을 따르지 않음) |
 
-![AIGO A2 판넬 v6](v6/panel-v6.png)
+![AIGO A2 판넬 v7](v7/panel-v7.png)
 
 ## 파일
 
 | 경로 | 내용 |
 |---|---|
-| [`v6/panel.html`](v6/panel.html) | **현재 판넬 원본.** 브라우저로 열면 A2 크기로 보입니다. 이미지는 `assets/`를 상대경로로 씁니다. |
+| [`v7/panel.html`](v7/panel.html) | **현재 판넬 원본(창업 대회 혼합안).** 이미지는 `v7/` 안의 로고·QR과 `../assets/`를 씁니다. |
+| [`v7/panel-v7.png`](v7/panel-v7.png) | v7 화면 렌더 (미리보기용) |
+| [`v6/panel.html`](v6/panel.html) | GTEC용 판넬 원본(비교용). 브라우저로 열면 A2 크기로 보입니다. 이미지는 `assets/`를 상대경로로 씁니다. |
 | [`v6/panel-v6.png`](v6/panel-v6.png) | v6 화면 렌더 (1587 × 2245 px, 미리보기용) |
 | [`v5/`](v5/) | 이전 안(섹션 중심 구성). 비교용 원본과 렌더 |
 | [`history/`](history/) | v1 ~ v4 렌더. 바뀐 이유는 [VERSIONS.md](VERSIONS.md) |
@@ -36,8 +38,8 @@
 
 ## 고치는 법
 
-1. [BRIEF.md](BRIEF.md)의 절대 규칙(C1 ~ C21)과 용어집을 먼저 읽습니다. 특히 **판넬에 QR 코드를 넣지 않습니다(C4)**.
-2. `v6/panel.html`을 고치고 브라우저에서 확인합니다. 내용이 A2 한 장(높이 2245 px)을 넘지 않아야 합니다.
+1. v7부터는 [ADR 0048](../docs/adr/0048-panel-v7-startup-mix.md)을 기준으로 합니다. [BRIEF.md](BRIEF.md)는 v6(GTEC용) 기록입니다.
+2. `v7/panel.html`을 고치고 브라우저에서 확인합니다. 내용이 A2 한 장(높이 2245 px)을 넘지 않아야 합니다.
 3. 사진은 `assets/`에 넣고, 회색 사진 자리(`class="ph"`)를 `<img>`로 바꿉니다.
 4. 인쇄용 파일은 Chrome에서 `panel.html`을 열고 **인쇄 → PDF로 저장**(용지 420 × 594 mm, 여백 없음, 배경 그래픽 켜기)으로 만듭니다. PNG는 미리보기용이라 인쇄 해상도가 부족합니다.
-5. 크게 바꾸면 `v7/`을 새로 만들고 [VERSIONS.md](VERSIONS.md)에 이유를 적습니다.
+5. 크게 바꾸면 `v8/`을 새로 만들고 [VERSIONS.md](VERSIONS.md)에 이유를 적습니다.
