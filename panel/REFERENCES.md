@@ -36,6 +36,11 @@
 | [NPR: 과학 포스터를 다시 만들자는 움직임 (2019)](https://www.npr.org/sections/health-shots/2019/06/11/729314248/to-save-the-science-poster-researchers-want-to-kill-it-and-start-over) | Mike Morrison의 #betterposter: 요점을 크고 읽기 쉬운 글자로 적음 | 머리글 핵심 문장을 31 px 굵게, 강조 구절만 빨강 |
 | [COS: Mike Morrison 인터뷰](https://cos.io/blog/researcher-qa-poster-project) | 잘 만든 포스터는 보는 사람들의 시선 순서가 비슷함. Z자 배치가 시선 추적에서 좋은 결과 | 좌상단(로고·작품명) → 우상단(대표 사진) → 아래 섹션 순서 |
 | [betterposter LaTeX 템플릿](https://github.com/rafaelbailo/betterposter-latex-template) | 템플릿 예시 | 참고만 함 |
+| [EdSurge: 새 포스터 디자인 (2019)](https://www.edsurge.com/news/2019-06-21-research-posters-are-a-staple-of-academic-conferences-could-a-new-design-speed-discovery) | 어려운 제목 대신 핵심 발견을 쉬운 말로, 몇 걸음 떨어져도 읽히는 아주 큰 글씨로 | v6: 작품명은 작게, 핵심 문장 94 px |
+| [Michigan State University 심리학과 소개 글](https://psychology.msu.edu/news-events/news/archives/2019/mikemorrison-betterposter.html) | 핵심 발견을 단색 배경 위 큰 글씨로 | v6: 검정 핵심 영역 |
+| [posterdown: 세로형 betterposter](https://github.com/brentthorne/posterdown/wiki/posterdown_betterport) | 세로형은 위쪽 띠에 핵심 메시지, 아래 작은 띠에 QR·로고, 그 아래 본문 | v6 전체 구성. 핵심 글자 크기 비율(판넬 폭의 약 5%)도 비교 |
+| [Better Posters: Morrison 빌보드 포스터](https://betterposters.beehiiv.com/p/the-morrison-billboard-poster-part-19-05-04) | 오른쪽 사이드바는 더 알고 싶은 사람과 의심하는 사람을 위한 추가 근거 자리 | v6: 오른쪽 "더 알고 싶다면" 칸 |
+| [MIT CommLab: #evenbetterposter](https://mitcommlab.mit.edu/be/2023/09/27/toward-an-evenbetterposter-improving-the-betterposter-template) | 원본은 면적 절반 이상을 핵심 문장에 씀. 단점은 광고처럼 보여 신뢰가 떨어질 수 있다는 것. 핵심 주장은 완전한 문장으로, 주장을 받치는 데이터만 | v6: 핵심 영역 약 45% + 증거 2개를 같은 영역에 |
 
 ## 5. 타이포그래피 (v3)
 
