@@ -26,7 +26,7 @@
 
 
 ## ADR
-<!-- 추가한 ADR 파일. 예: docs/adr/0006-home-copy-typo.md -->
+<!-- 추가한 ADR 파일. 예: docs/adr/0006-home-copy-typo.md. 판넬 PR은 panel/adr/ 파일 -->
 
 
 ## 확인
