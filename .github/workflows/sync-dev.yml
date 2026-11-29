@@ -1,0 +1,53 @@
+# dev 맞추기 (ADR 0049)
+# main에 커밋이 들어오면(판넬 자동 머지, 릴리즈 머지 등) main을 dev에 머지해 두 브랜치를 맞춘다.
+# 관리자 토큰(PANEL_BOT_TOKEN)으로 푸시한다. dev 보호는 관리자 예외(enforce_admins 꺼짐)라 PR 없이 푸시된다.
+# 충돌이 나면 푸시하지 않고 실패한다. 그때는 조준형이 손으로 맞춘다.
+name: dev 맞추기
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-dev
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: main을 dev에 머지
+    if: github.repository == 'jcmaker/aigo'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 토큰 확인
+        env:
+          TOKEN: ${{ secrets.PANEL_BOT_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::PANEL_BOT_TOKEN이 없습니다. 관리자가 'gh secret set PANEL_BOT_TOKEN'으로 넣어야 합니다(ADR 0049)."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+          token: ${{ secrets.PANEL_BOT_TOKEN }}
+      - name: main을 dev에 머지하고 푸시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin main
+          if git merge-base --is-ancestor origin/main HEAD; then
+            echo "dev에 main이 이미 들어 있습니다."; exit 0
+          fi
+          if ! git merge --no-edit origin/main -m "[저장소] main을 dev에 자동으로 맞추기 (ADR 0049)"; then
+            git diff --name-only --diff-filter=U | sed 's/^/::error::충돌: /'
+            echo "::error::main과 dev가 충돌해 자동으로 맞추지 못했습니다. 조준형(jcmaker)이 손으로 맞춰야 합니다."
+            exit 1
+          fi
+          git push origin HEAD:dev
+          echo "### dev 맞추기: \`$(git rev-parse --short origin/main)\` → dev" >> "$GITHUB_STEP_SUMMARY"
