@@ -10,7 +10,7 @@
 | 요청 | 채현수 (2026-11-29) |
 | 마감 | 2026-12-01(화) 발표 전 |
 | 현재 버전 | **v6** (#betterposter 구성). v5는 비교용으로 남겨 둠 |
-| 결정 기록 | [ADR 0046](../docs/adr/0046-panel-a2-gtec-fair.md), [ADR 0047](../docs/adr/0047-panel-v6-betterposter.md) |
+| 결정 기록 | [ADR 0046](../docs/adr/0046-panel-a2-gtec-fair.md), [ADR 0047](../docs/adr/0047-panel-v6-betterposter.md), 이후 판넬 결정은 [`adr/`](adr/) |
 
 ![AIGO A2 판넬 v6](v6/panel-v6.png)
 
@@ -41,3 +41,4 @@
 3. 사진은 `assets/`에 넣고, 회색 사진 자리(`class="ph"`)를 `<img>`로 바꿉니다.
 4. 인쇄용 파일은 Chrome에서 `panel.html`을 열고 **인쇄 → PDF로 저장**(용지 420 × 594 mm, 여백 없음, 배경 그래픽 켜기)으로 만듭니다. PNG는 미리보기용이라 인쇄 해상도가 부족합니다.
 5. 크게 바꾸면 `v7/`을 새로 만들고 [VERSIONS.md](VERSIONS.md)에 이유를 적습니다.
+6. [`adr/`](adr/)에 ADR을 하나 추가해 레퍼런스, 넣기로 한 내용, 근거와 이유를 적습니다. 최신 `main`에서 `panel/<설명>` 브랜치를 만들어 `main`으로 PR을 열면, 검사가 통과할 때 자동 머지됩니다([ADR 0048](../docs/adr/0048-panel-auto-merge.md)).
