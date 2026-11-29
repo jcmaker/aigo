@@ -4,21 +4,22 @@
 
 | 항목 | 내용 |
 |---|---|
-| 크기 | A2 세로, 420 × 594 mm (화면 기준 1587 × 2245 px, 96dpi) |
+| 크기 | **A1 세로, 594 × 841 mm (화면 기준 2245 × 3179 px, 96dpi)**. 이전 v5 ~ v7은 A2 세로 |
 | 작품명 | AI기반 지능형 교통사고 분석 시스템 (AIGO) |
 | 팀 | AIGO팀 · 경기과학기술대학교 디자인공학과 |
 | 요청 | 채현수 (2026-11-29) |
 | 마감 | 2026-12-01(화) 발표 전 |
-| 현재 버전 | **v7** (시안 1 문구 + 시안 2 레이아웃). v5, v6은 비교용으로 남겨 둠 |
+| 현재 버전 | **A1 홍보 판넬** ([`a1/`](a1/), [adr/0003](adr/0003-a1-promo-panel.md)). v5 ~ v7(A2)은 비교용으로 남겨 둠 |
 | 결정 기록 | [ADR 0046](../docs/adr/0046-panel-a2-gtec-fair.md), [ADR 0047](../docs/adr/0047-panel-v6-betterposter.md), 이후 판넬 결정은 [`adr/`](adr/) |
 
-![AIGO A2 판넬 v7](v7/panel-v7.png)
+![AIGO A1 홍보 판넬](a1/panel-a1.png)
 
 ## 파일
 
 | 경로 | 내용 |
 |---|---|
-| [`v7/panel.html`](v7/panel.html) | **현재 판넬 원본.** 브라우저로 열면 A2 크기로 보입니다. 이미지는 `assets/`를 상대경로로 씁니다. |
+| [`a1/panel.html`](a1/panel.html) | **현재 판넬 원본(A1).** 인쇄용 PDF는 Chrome 인쇄에서 용지 594 × 841 mm로 저장. Figma 편집용은 [`a1/panel-a1-figma.svg`](a1/panel-a1-figma.svg) |
+| [`v7/panel.html`](v7/panel.html) | 이전 A2 판넬(비교용). 브라우저로 열면 A2 크기로 보입니다. 이미지는 `assets/`를 상대경로로 씁니다. |
 | [`v7/panel-v7.png`](v7/panel-v7.png) | v7 화면 렌더 (1587 × 2245 px, 미리보기용). 참고 시안은 [`v7/refs/`](v7/refs/) |
 | [`v6/`](v6/) | 이전 안(#betterposter 구성). 비교용 원본과 렌더 |
 | [`v5/`](v5/) | 이전 안(섹션 중심 구성). 비교용 원본과 렌더 |
