@@ -9,7 +9,8 @@
 | v3 | [panel-v3.png](history/panel-v3.png) | 타이포그래피 정리, 용어 단순화 |
 | v4 | [panel-v4.png](history/panel-v4.png) | AI 템플릿 느낌 제거 |
 | v5 | [panel-v5.png](v5/panel-v5.png) | 레퍼런스 원칙 반영 (비교용) |
-| **v6** | [panel-v6.png](v6/panel-v6.png) | #betterposter 구성 (현재) |
+| v6 | [panel-v6.png](v6/panel-v6.png) | #betterposter 구성 (비교용) |
+| **v7** | [panel-v7.png](v7/panel-v7.png) | 시안 1 문구 + 시안 2 레이아웃 (현재) |
 
 ## v1: 첫 초안
 
@@ -64,3 +65,12 @@
 - **본문 축소:** 01 ~ 04 제목과 순서(GTEC 양식)는 유지하고 내용만 한 줄씩으로 줄였습니다.
 - **오른쪽 "더 알고 싶다면" 칸:** 운영 원칙, 검증, v1 → v2, 특허, 수상, 다음 단계. 판넬에서 빠진 정보는 없습니다.
 - **아래 띠:** 웹 주소(글자), 면책 문구, 앵커 로고. QR은 "큐알 안함" 확인 전이라 넣지 않았습니다.
+
+## v7: 시안 1 문구 + 시안 2 레이아웃
+
+결정은 [panel/adr/0001](adr/0001-v7-ref1-content-ref2-layout.md). 참고 시안은 [`v7/refs/`](v7/refs/).
+
+- 문구는 시안 1([ref1-content.png](v7/refs/ref1-content.png)), 배치는 시안 2([ref2-layout.png](v7/refs/ref2-layout.png))를 따름.
+- 히어로: 로고 96 / 플랫폼명 46 / 핵심 문장 40 px로 위계를 나누고, "예상 과실 범위", "근거 장면"에만 형광펜 하이라이트.
+- 없는 이미지(단말기 대표 사진, 앱 "AI 분석 중" 화면, 제작 과정 4장, QR)는 빗금 와이어프레임 칸으로 비워 둠.
+- 성과는 시안 2처럼 하단 전체 폭에 두되 제목을 왼쪽 열로 옮겨 높이를 줄이고, 남은 높이는 03 제작 과정 사진 칸(196 → 276 px)에 씀.
