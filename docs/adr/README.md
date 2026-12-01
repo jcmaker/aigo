@@ -74,4 +74,8 @@ ADR(Architecture Decision Record)은 "무엇을, 왜, 누가 바꿨는지" 남�
 | [0052](0052-design-system-doc.md) | 새 로고 기준 디자인 시스템 문서(PDF·HTML·생성 스크립트)를 docs/design-system에 둔다 | 채택 | 조준형, Claude(AI) | 2026-12-01 |
 | [0053](0053-app-web-build.md) | 앱(Expo)을 웹에서도 돌게 해, 휴대폰 브라우저에서 앱과 같은 화면을 쓴다 | 제안 | 조준형, Claude(AI) | 2026-12-02 |
 | [0054](0054-web-app-route.md) | 휴대폰으로 웹 첫 화면에 오면 /app(앱 웹 빌드)으로 보낸다 | 제안 | 조준형, Claude(AI) | 2026-12-02 |
+<<<<<<< Updated upstream
 | [0055](0055-app-web-notify-copy.md) | 웹에서는 "분석이 끝나면 알림을 보내요" 대신 "끝나면 내 분석에서 바로 볼 수 있어요"라고 쓴다 | 채택 | 조준형, Claude(AI) | 2026-12-02 |
+=======
+| [0055](0055-home-recent-skeleton.md) | 홈 "최근 분석" 자리에 스켈레톤을 둬서 아래 카드가 늦게 밀리지 않게 한다 | 제안 | 조준형, Claude(AI) | 2026-12-02 |
+>>>>>>> Stashed changes
