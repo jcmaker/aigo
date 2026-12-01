@@ -61,8 +61,6 @@ export default function HomeScreen() {
   const router = useRouter();
   const [items, setItems] = useState<Analysis[]>([]);
   const [unread, setUnread] = useState(false);
-  // 첫 응답 전에는 최근 분석 자리에 스켈레톤을 둔다. 다시 돌아올 때는 이전 목록이 남아 있어 깜빡이지 않는다.
-  const [loaded, setLoaded] = useState(false);
 
   // 내 분석과 같은 요청. 실패하면 0으로 둔다(홈은 오류를 따로 보이지 않는다).
   useFocusEffect(
@@ -71,7 +69,7 @@ export default function HomeScreen() {
         setItems(r.items);
         const seen = await getSeenNotices();
         setUnread(toNotices(r.items).some((n) => !seen.has(n.id)));
-      }, () => {}).finally(() => setLoaded(true));
+      }, () => {});
     }, [api]),
   );
   // "갤러리에서 영상 고르기"는 이름대로 갤러리를 바로 연다. 고르면 그 영상이 선택된 채로 영상 분석하기로 가고, 취소하면 홈에 남는다(ADR 0039).
@@ -85,8 +83,7 @@ export default function HomeScreen() {
   const latest = homeRecent(items);
   // 최근 분석 줄이 보이고 화면 높이가 낮으면(720 미만) 분석 카드의 카메라 그림을 빼서, 사고 현장 모드 버튼이 스크롤 없이 보이게 한다.
   const { height } = useWindowDimensions();
-  // 불러오는 중에도 스켈레톤이 줄 자리를 차지하므로 같은 기준을 써서 카드 크기가 나중에 바뀌지 않게 한다.
-  const compact = (!loaded || !!latest) && height < 720;
+  const compact = !!latest && height < 720;
 
   return (
     <Screen scroll tabInset style={{ flexGrow: 1 }}>
@@ -103,7 +100,7 @@ export default function HomeScreen() {
         </Pressable>
       </View>
 
-      {!loaded ? <RecentAnalyses items={[]} loading title="최근 분석" /> : latest ? <RecentAnalyses items={[latest]} limit={1} title="최근 분석" /> : null}
+      {latest ? <RecentAnalyses items={[latest]} limit={1} title="최근 분석" /> : null}
 
       {/* 메인: 영상 분석하기. 남색 바탕에 민트 포인트. 아래 사고 현장 모드 버튼이 한 화면에 들어오도록 높이를 줄였다. */}
       <PressCard label="사고 영상, 바로 분석해요" onPress={upload} nested style={{ flexGrow: 1, minHeight: compact ? 0 : 220 }}>
