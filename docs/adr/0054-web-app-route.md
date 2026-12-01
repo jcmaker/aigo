@@ -3,7 +3,7 @@
 - 상태: 제안
 - 날짜: 2026-12-02
 - 변경 작업자: 조준형 (jcmaker), Claude(AI)
-- 관련 PR: (이 PR)
+- 관련 PR: #125
 
 ## 작업 내용
 - 웹 Docker 빌드가 앱(`apps/app`)을 `expo export -p web`으로 빌드해 웹의 `public/app`에 넣는다(`apps/web/Dockerfile`). 앱 빌드에는 웹과 같은 `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`를 넘긴다.
