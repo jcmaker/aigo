@@ -3,7 +3,7 @@
 - 상태: 제안
 - 날짜: 2026-12-02
 - 변경 작업자: 조준형 (jcmaker), Claude(AI)
-- 관련 PR: #번호
+- 관련 PR: #129
 
 ## 작업 내용
 - `apps/app/src/components/AnalysisRow.tsx`: `AnalysisRowSkeleton` 추가. 실제 분석 줄과 같은 테두리·패딩·44px 아이콘 칸에, 같은 글꼴 스타일의 Text를 투명 글자로 써서 높이를 똑같이 맞춘다. 천천히 깜빡인다. `RecentAnalyses`에 `loading` 옵션 추가.
