@@ -4,6 +4,7 @@ import { getSharedPayloads } from 'expo-sharing';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 import { Button } from '@/components/ui';
 import { Splash } from '@/components/ui/Splash';
 import { color, space } from '@/theme';
@@ -21,7 +22,32 @@ let splashPlayed = false;
 const BAR_W = 120;
 const BAR_FILL = BAR_W * 0.45;
 
-// 진행률을 알 수 없는 로딩이라 민트 막대가 트랙 위를 왼쪽에서 오른쪽으로 계속 지나간다.
+// 로고 바탕(디자인 시스템 '기본' 변형): 가운데 navy -> 가장자리 navyNight 원형 그라데이션.
+// 네이티브 스플래시는 navyNight 단색이라, 그 위로 그라데이션이 0.4초 동안 밝아지며 이어진다.
+function Backdrop({ still }: { still: boolean }) {
+  const o = useRef(new Animated.Value(still ? 1 : 0)).current;
+  useEffect(() => {
+    if (still) return;
+    const anim = Animated.timing(o, { toValue: 1, duration: 400, useNativeDriver: true });
+    anim.start();
+    return () => anim.stop();
+  }, [o, still]);
+  return (
+    <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: o }]}>
+      <Svg width="100%" height="100%">
+        <Defs>
+          <RadialGradient id="bg" cx="50%" cy="42%" r="75%">
+            <Stop offset="0" stopColor={color.navy} />
+            <Stop offset="1" stopColor={color.navyNight} />
+          </RadialGradient>
+        </Defs>
+        <Rect width="100%" height="100%" fill="url(#bg)" />
+      </Svg>
+    </Animated.View>
+  );
+}
+
+// 진행률을 알 수 없는 로딩이라 흰 막대가 트랙 위를 왼쪽에서 오른쪽으로 계속 지나간다.
 function LoadingBar() {
   const x = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -54,6 +80,7 @@ export default function Index() {
   }
   return (
     <View style={[s.root, { paddingTop: insets.top, paddingBottom: insets.bottom + space[8] }]}>
+      <Backdrop still={played} />
       <StatusBar barStyle="light-content" />
       <View style={s.above} />
       <Splash
@@ -85,12 +112,12 @@ export default function Index() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, alignItems: 'center', paddingHorizontal: space[4], backgroundColor: color.ink },
+  root: { flex: 1, alignItems: 'center', paddingHorizontal: space[4], backgroundColor: color.navyNight },
   above: { flex: 71, minHeight: space[6] },
   below: { flex: 29, minHeight: space[6] },
   loading: { height: 38, marginTop: 40, alignItems: 'center', gap: 14 },
-  track: { width: BAR_W, height: 4, borderRadius: 999, overflow: 'hidden', backgroundColor: color.ink2 },
-  fill: { width: BAR_FILL, height: 4, borderRadius: 999, backgroundColor: color.mint },
+  track: { width: BAR_W, height: 4, borderRadius: 999, overflow: 'hidden', backgroundColor: color.navyDeep },
+  fill: { width: BAR_FILL, height: 4, borderRadius: 999, backgroundColor: color.white },
   loadingText: { fontSize: 14, lineHeight: 20, color: color.brand400 },
   bottom: { alignSelf: 'stretch', height: 84, justifyContent: 'flex-end', gap: 10 },
   slowText: { fontSize: 13, lineHeight: 20, textAlign: 'center', color: color.brand400 },

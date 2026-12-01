@@ -67,7 +67,7 @@ test('Clerk가 로드되지 않으면 로딩 막대와 문구가 보이고, 3초
   mockUseAuth.mockReturnValue({ isLoaded: false });
   await render(<Index />);
   expect(screen.getByText('불러오는 중...')).toBeTruthy();
-  expect(screen.getByLabelText('불러오는 중')).toBeTruthy(); // 민트 로딩 막대
+  expect(screen.getByLabelText('불러오는 중')).toBeTruthy(); // 흰 로딩 막대
   expect(screen.queryByRole('button', { name: '사고 현장 모드' })).toBeNull();
   expect(screen.queryByText('연결이 늦어지고 있어요')).toBeNull();
   await act(async () => { jest.advanceTimersByTime(2900); });

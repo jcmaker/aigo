@@ -4,7 +4,7 @@
     "slug": "aigo",
     "version": "0.3.7",
     "orientation": "portrait",
-    "icon": "./assets/brand/icon-dark.png",
+    "icon": "./assets/brand/app-icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
@@ -13,8 +13,9 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/brand/adaptive-foreground.png",
+        "backgroundImage": "./assets/brand/adaptive-background.png",
         "monochromeImage": "./assets/brand/adaptive-monochrome.png",
-        "backgroundColor": "#1C1C1C"
+        "backgroundColor": "#162A58"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.jcmaker.aigo",
@@ -22,7 +23,7 @@
       "allowBackup": false
     },
     "web": {
-      "favicon": "./assets/brand/icon-dark.png"
+      "favicon": "./assets/brand/app-icon.png"
     },
     "scheme": "aigo",
     "plugins": [
@@ -66,7 +67,7 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#1C1C1C"
+          "backgroundColor": "#0E1C40"
         }
       ]
     ]
