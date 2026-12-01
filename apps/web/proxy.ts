@@ -2,6 +2,7 @@ import { clerkMiddleware } from "@clerk/nextjs/server";
 import { NextResponse, type NextRequest } from "next/server";
 import { DESIGN_COOKIE, DESIGN_MAX_AGE, parseDesign } from "./lib/design";
 import { loginPath } from "./lib/login-path";
+import { isPhone } from "./lib/phone";
 
 const PROTECTED = ["/account", "/analyses", "/checkout"];
 
@@ -29,6 +30,8 @@ function designRedirect(req: NextRequest) {
 export default clerkMiddleware(
   async (auth, req) => {
     const { pathname, search } = req.nextUrl;
+    // 판넬 QR 등으로 휴대폰이 첫 화면에 오면 앱과 같은 화면(/app)으로 보낸다(ADR 0054). 다른 웹 주소(상품·결제)는 그대로 둔다.
+    if (pathname === "/" && !search && isPhone(req.headers.get("user-agent"))) return NextResponse.redirect(publicUrl(req, "/app"));
     // 보호 경로의 파라미터는 건드리지 않아 로그인 뒤 돌아갈 주소가 그대로 남는다.
     if (!PROTECTED.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return designRedirect(req);
     const { userId } = await auth();
@@ -40,7 +43,7 @@ export default clerkMiddleware(
 
 export const config = {
   matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/((?!_next|app(?:/|$)|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
     "/__clerk/(.*)",
   ],
 };

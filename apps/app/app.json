@@ -70,6 +70,9 @@
           "backgroundColor": "#0E1C40"
         }
       ]
-    ]
+    ],
+    "experiments": {
+      "baseUrl": "/app"
+    }
   }
 }

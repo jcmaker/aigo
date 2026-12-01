@@ -3,7 +3,7 @@
 - 상태: 제안
 - 날짜: 2026-12-02
 - 변경 작업자: 조준형 (jcmaker), Claude(AI)
-- 관련 PR: (이 PR)
+- 관련 PR: #124
 
 ## 작업 내용
 - `apps/app`에 `react-native-web`, `@expo/metro-runtime`을 넣어 `expo export -p web`으로 웹 빌드가 되게 한다.
