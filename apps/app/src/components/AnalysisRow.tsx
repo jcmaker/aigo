@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
-import { Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { useEffect, useRef } from 'react';
+import { Animated, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { Icon, SectionTitle, SourceChip, StatusChip, statusTone, type IconName } from '@/components/ui';
 import { STATUS_LABEL, analysisTitle, faultRange, seoulDate, type Analysis } from '@/lib/analysis';
 import { color, radius, space, type } from '@/theme';
@@ -70,11 +71,41 @@ export function AnalysisRow({ a, onPress, onDelete, select }: { a: Analysis; onP
   );
 }
 
-export function RecentAnalyses({ items, limit = 3, title = '최근 분석 기록' }: { items: Analysis[]; limit?: number; title?: string }) {
+// 불러오는 동안 AnalysisRow 자리를 같은 크기로 잡아 둔다. 글자를 투명하게 둔 같은 Text를 써서 높이가 실제 줄과 똑같다.
+// 그래서 데이터가 와도 아래 카드들이 밀리거나 줄어들지 않는다.
+export function AnalysisRowSkeleton() {
+  const pulse = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    const loop = Animated.loop(Animated.sequence([
+      Animated.timing(pulse, { toValue: 0.5, duration: 700, useNativeDriver: true }),
+      Animated.timing(pulse, { toValue: 1, duration: 700, useNativeDriver: true }),
+    ]));
+    loop.start();
+    return () => loop.stop();
+  }, [pulse]);
+  const bar = { color: 'transparent', backgroundColor: color.gray3, borderRadius: 6, overflow: 'hidden', alignSelf: 'flex-start' } as const;
+  return (
+    <Animated.View
+      accessible
+      accessibilityLabel="최근 분석을 불러오는 중"
+      style={{ opacity: pulse, flexDirection: 'row', alignItems: 'center', gap: space[3], padding: space[4], backgroundColor: color.white, borderRadius: radius.row, borderWidth: 1, borderColor: color.line }}
+    >
+      <View style={{ width: 44, height: 44, borderRadius: radius.icon, backgroundColor: color.gray3 }} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={[type.body, { fontSize: 16, fontWeight: '700' }, bar]}>사고 장면 미확인</Text>
+        <Text style={[type.micro, { fontWeight: '700', paddingHorizontal: 10, paddingVertical: 4, width: 96 }, bar, { borderRadius: radius.pill }]}>완료</Text>
+      </View>
+      <Icon name="chevron" size={16} color={color.gray3} />
+    </Animated.View>
+  );
+}
+
+export function RecentAnalyses({ items, limit = 3, title = '최근 분석 기록', loading }: { items: Analysis[]; limit?: number; title?: string; loading?: boolean }) {
   const router = useRouter();
   return (
     <>
       <SectionTitle title={title} action={{ label: '전체 보기', onPress: () => router.push('/analyses') }} />
+      {loading ? <AnalysisRowSkeleton /> : null}
       {items.slice(0, limit).map((a) => (
         <AnalysisRow key={a.id} a={a} onPress={() => router.push(`/analyses/${a.id}`)} />
       ))}
