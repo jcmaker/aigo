@@ -14,7 +14,7 @@
     "description": "기본 구성에 후방 카메라가 포함된 구성입니다. 찍은 영상은 AIGO에 올려 사고 분석 레포트를 받을 수 있습니다.",
     "price": 189000,
     "specs": {"구성": "블랙박스 본체, 후방 카메라, 거치대, 전원 케이블", "저장": "microSD 카드 별도"},
-    "image_url": "/products/dashpi.webp",
+    "image_url": "/products/dashpi-pro.webp",
     "active": true
   }
 ]
