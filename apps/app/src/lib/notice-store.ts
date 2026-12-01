@@ -1,4 +1,4 @@
-import { File, Paths } from 'expo-file-system';
+import { File, Paths } from './fs';
 
 // 읽은 알림 id. 폰에만 둔다. 파일이 없거나 깨지면 모두 안 읽은 것으로 본다.
 const file = () => new File(Paths.document, 'notices-seen.json');

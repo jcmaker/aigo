@@ -1,7 +1,7 @@
 import * as ImagePicker from 'expo-image-picker';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState, type ReactNode } from 'react';
-import { Animated, Pressable, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Platform, Pressable, Text, View, useWindowDimensions } from 'react-native';
 import { RecentAnalyses } from '@/components/AnalysisRow';
 import { Wordmark } from '@/components/Wordmark';
 import { Button, Icon, Screen, StatusChip, type IconName } from '@/components/ui';
@@ -14,12 +14,14 @@ import { pickedParams } from '@/lib/upload';
 import { color, radius, space, type } from '@/theme';
 
 // 눌렀을 때 버튼처럼 살짝 줄어드는 카드
-function PressCard({ label, onPress, style, children }: { label: string; onPress: () => void; style?: object; children: ReactNode }) {
+// 웹(HTML)은 버튼 안에 버튼을 둘 수 없다. 안에 Button이 있는 카드(nested)는 웹에서 카드 자체를 버튼으로 표시하지 않는다.
+// 누르면 동작하는 것은 같고, 키보드·화면 낭독기는 안쪽 Button을 쓴다 (ADR 0053).
+function PressCard({ label, onPress, style, nested, children }: { label: string; onPress: () => void; style?: object; nested?: boolean; children: ReactNode }) {
   const scale = useRef(new Animated.Value(1)).current;
   const spring = (to: number) => Animated.spring(scale, { toValue: to, useNativeDriver: true, speed: 40, bounciness: 0 }).start();
   return (
     <Animated.View style={[{ transform: [{ scale }] }, style]}>
-      <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} onPressIn={() => spring(0.97)} onPressOut={() => spring(1)} style={{ flex: 1 }}>
+      <Pressable accessibilityRole={nested && Platform.OS === 'web' ? undefined : 'button'} accessibilityLabel={label} onPress={onPress} onPressIn={() => spring(0.97)} onPressOut={() => spring(1)} style={{ flex: 1 }}>
         {children}
       </Pressable>
     </Animated.View>
@@ -101,7 +103,7 @@ export default function HomeScreen() {
       {latest ? <RecentAnalyses items={[latest]} limit={1} title="최근 분석" /> : null}
 
       {/* 메인: 영상 분석하기. 남색 바탕에 민트 포인트. 아래 사고 현장 모드 버튼이 한 화면에 들어오도록 높이를 줄였다. */}
-      <PressCard label="사고 영상, 바로 분석해요" onPress={upload} style={{ flexGrow: 1, minHeight: compact ? 0 : 220 }}>
+      <PressCard label="사고 영상, 바로 분석해요" onPress={upload} nested style={{ flexGrow: 1, minHeight: compact ? 0 : 220 }}>
         <View style={{ flex: 1, backgroundColor: color.ink, borderRadius: radius.card, padding: space[5], gap: space[3] }}>
           <View style={{ gap: space[1] }}>
             <Text accessibilityRole="header" style={[type.title, { color: color.white }]}>사고 영상, 바로 분석해요</Text>
