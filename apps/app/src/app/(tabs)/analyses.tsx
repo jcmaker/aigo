@@ -1,6 +1,6 @@
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { ActivityIndicator, Dimensions, Pressable, RefreshControl, Text, View, type ViewInstance } from 'react-native';
+import { ActivityIndicator, Dimensions, Platform, Pressable, RefreshControl, Text, View, type ViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AnalysisRow } from '@/components/AnalysisRow';
 import { FindVideoTips } from '@/components/FindVideoTips';
@@ -18,7 +18,8 @@ const FILTER_EMPTY: Record<ListFilter, string> = { all: '해당하는 분석이 
 
 const STEPS = [
   { title: '영상 올리기', body: '사고 앞뒤가 담긴 2분 이하 영상' },
-  { title: 'AI가 장면 분석', body: '분석이 끝나면 알림을 보내요' },
+  // 웹(모바일 브라우저)에는 푸시 알림이 없다(ADR 0053). 웹은 내 분석에서 결과를 본다고 안내한다(ADR 0055).
+  { title: 'AI가 장면 분석', body: Platform.OS === 'web' ? '끝나면 내 분석에서 바로 볼 수 있어요' : '분석이 끝나면 알림을 보내요' },
   { title: '리포트 받기', body: '과실 범위 · 근거 장면 · PDF' },
 ];
 
