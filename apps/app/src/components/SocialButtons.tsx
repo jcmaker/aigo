@@ -3,7 +3,7 @@ import * as AuthSession from 'expo-auth-session';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
 import { clerkMessage } from '@/lib/clerkMessage';
-import { Platform, Text } from 'react-native';
+import { Text } from 'react-native';
 import { color, type as t } from '@/theme';
 import { Button } from './ui';
 
@@ -27,11 +27,7 @@ export function SocialButtons() {
     try {
       const { createdSessionId, setActive } = await startSSOFlow({
         strategy,
-        // 웹은 /app 아래에서 돈다(ADR 0054). 팝업이 앱 주소로 돌아와야 _layout이 로그인을 마무리한다.
-        redirectUrl:
-          Platform.OS === 'web'
-            ? `${window.location.origin}${process.env.EXPO_BASE_URL ?? ''}/callback`
-            : AuthSession.makeRedirectUri({ scheme: 'aigo', path: 'callback' }),
+        redirectUrl: AuthSession.makeRedirectUri({ scheme: 'aigo', path: 'callback' }),
       });
       // 로그인이 되면 (tabs)로 보내는 일은 루트 레이아웃의 Stack.Protected가 한다.
       if (createdSessionId) await setActive!({ session: createdSessionId });
