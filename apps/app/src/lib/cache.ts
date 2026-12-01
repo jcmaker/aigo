@@ -1,4 +1,4 @@
-import { File, Paths } from 'expo-file-system';
+import { File, Paths } from './fs';
 
 /** 공유 PDF와 영상 복사본이 앱 캐시에 남지 않게 한다. 지우지 못한 파일은 OS 정리에 맡긴다. */
 export function clearAppCache() {

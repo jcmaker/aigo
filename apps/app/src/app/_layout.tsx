@@ -1,18 +1,22 @@
 import { ClerkProvider, useAuth } from '@clerk/expo';
 import { tokenCache } from '@clerk/expo/token-cache';
-import * as Notifications from 'expo-notifications';
-import { getSharedPayloads } from 'expo-sharing';
+import { getSharedPayloads } from '@/lib/incoming-share';
 import { Stack, usePathname, useRouter } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useRef } from 'react';
 import { useApi } from '@/lib/api';
+import { useLastNotificationResponse } from '@/lib/notify';
 import { analysisIdFrom, registerPush } from '@/lib/push';
+
+// 웹 소셜 로그인은 팝업으로 열린다. 팝업이 /callback으로 돌아오면 어느 화면이든 여기서 창을 닫고 결과를 넘긴다 (ADR 0053).
+WebBrowser.maybeCompleteAuthSession();
 
 function Routes() {
   const { isLoaded, isSignedIn } = useAuth();
   const api = useApi();
   const router = useRouter();
   const pathname = usePathname();
-  const last = Notifications.useLastNotificationResponse();
+  const last = useLastNotificationResponse();
   const handled = useRef<string | null>(null);
 
   // 이미 권한이 있으면 로그인 때마다 토큰을 다시 등록한다(같은 폰의 다른 계정으로 옮겨 가게). 권한 요청은 첫 분석 제출 뒤에 한다.

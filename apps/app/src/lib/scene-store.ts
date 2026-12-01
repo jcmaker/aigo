@@ -1,4 +1,4 @@
-import { Directory, File, Paths } from 'expo-file-system';
+import { Directory, File, Paths } from './fs';
 
 export type SceneLocation = { lat: number; lng: number };
 export type ScenePhoto = { id: string; uri: string; takenAt: string; location: SceneLocation | null };

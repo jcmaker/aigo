@@ -1,4 +1,4 @@
-import { File, UploadType } from 'expo-file-system';
+import { File, UploadType } from './fs';
 import { ApiFailure } from './api';
 import type { components } from './api.gen';
 

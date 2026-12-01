@@ -1,6 +1,6 @@
 import { useAuth } from '@clerk/expo';
 import { useRouter } from 'expo-router';
-import { useIncomingShare } from 'expo-sharing';
+import { useIncomingShare } from '@/lib/incoming-share';
 import { useEffect, useRef } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { Button, EmptyState, Screen, TopBar } from '@/components/ui';
