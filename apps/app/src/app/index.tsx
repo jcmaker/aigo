@@ -23,7 +23,7 @@ const BAR_W = 120;
 const BAR_FILL = BAR_W * 0.45;
 
 // 로고 바탕(디자인 시스템 '기본' 변형): 가운데 navy -> 가장자리 navyNight 원형 그라데이션.
-// 네이티브 스플래시는 navyNight 단색이라, 그 위로 그라데이션이 0.4초 동안 밝아지며 이어진다.
+// 밝은 중심은 로고 자리(위아래 빈 공간 71:29, 화면 약 70%)에 둔다. 네이티브 스플래시는 navyNight 단색이라, 그 위로 그라데이션이 0.4초 동안 밝아지며 이어진다.
 function Backdrop({ still }: { still: boolean }) {
   const o = useRef(new Animated.Value(still ? 1 : 0)).current;
   useEffect(() => {
@@ -36,7 +36,7 @@ function Backdrop({ still }: { still: boolean }) {
     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: o }]}>
       <Svg width="100%" height="100%">
         <Defs>
-          <RadialGradient id="bg" cx="50%" cy="42%" r="75%">
+          <RadialGradient id="bg" cx="50%" cy="70%" r="80%">
             <Stop offset="0" stopColor={color.navy} />
             <Stop offset="1" stopColor={color.navyNight} />
           </RadialGradient>
