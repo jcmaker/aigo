@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/app/assets/brand/icon-dark.png" width="88" alt="AIGO 로고" />
+  <img src="apps/app/assets/brand/app-icon.png" width="88" alt="AIGO 로고" />
 </p>
 
 <h1 align="center">AIGO</h1>
@@ -201,7 +201,7 @@ npx expo start --dev-client
 
 - 네이티브 패키지를 추가한 뒤에는 `rm -rf android`로 지우고 다시 빌드합니다.
 - 앱 디자인 시스템: 색·간격·글자는 `src/theme.ts`, 공용 부품은 `src/components/ui/`. 화면은 이 둘만 쓰고 색 값을 직접 적지 않습니다. [ADR 0018](docs/adr/0018-app-design.md)
-- 로고·아이콘·스플래시는 `assets/brand/source` 원본에서 만듭니다: `cd apps/app && uv run --with numpy --with pillow python -I scripts/brand.py`
+- 로고·아이콘·스플래시는 `assets/brand/source/logo.png` 원본에서 만듭니다: `cd apps/app && uv run --with numpy --with pillow python -I scripts/brand.py`
 
 ### 테스트
 
