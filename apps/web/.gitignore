@@ -1,5 +1,2 @@
 next-env.d.ts
 *.tsbuildinfo
-
-# 앱 웹 빌드는 Docker 빌드 때 넣는다 (ADR 0054)
-/public/app
