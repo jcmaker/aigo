@@ -13,6 +13,6 @@
 웹 상품 목록의 프로 제품 사진이 지금은 쓰지 않는 v1 큐브형 단말기라, 실제로 만든 v2 단말기 사진으로 바꾸기로 했다(최혜지 요청). 스탠다드는 이번에 바꾸지 않는다(최혜지 결정).
 
 ## 영향
-- 관리자(조준형)가 같은 PR에서 `apps/api/data/products.json`의 `dashpi-pro` `image_url`을 `/products/dashpi.webp` → `/products/dashpi-pro.webp`로 바꿨다. API는 시작할 때 `app.seed`로 slug 기준 상품 정보를 갱신하므로, 배포되면 데이터베이스 값도 같이 바뀐다.
+- 관리자(조준형)가 이어지는 PR(#120)에서 `apps/api/data/products.json`의 `dashpi-pro` `image_url`을 `/products/dashpi.webp` → `/products/dashpi-pro.webp`로 바꿨다. API는 시작할 때 `app.seed`로 slug 기준 상품 정보를 갱신하므로, 배포되면 데이터베이스 값도 같이 바뀐다.
 - ADR 번호는 먼저 들어간 0049(dev 자동 맞추기)와 겹쳐 0050으로 옮겼다.
 - 확인 필요: 프로 설명에는 "후방 카메라 포함"이라고 적혀 있지만 새 사진에는 후방 카메라가 보이지 않는다.
