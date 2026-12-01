@@ -1,6 +1,6 @@
 import { useAuth } from '@clerk/expo';
 import { Redirect, useRouter } from 'expo-router';
-import { getSharedPayloads } from 'expo-sharing';
+import { getSharedPayloads } from '@/lib/incoming-share';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, StatusBar, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

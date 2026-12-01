@@ -72,3 +72,5 @@ ADR(Architecture Decision Record)은 "무엇을, 왜, 누가 바꿨는지" 남�
 | [0050](0050-web-dashpi-pro-photo.md) | 웹의 DashPi 프로 상품 사진으로 쓸 v2 단말기 사진(`dashpi-pro.webp`)을 추가하고 프로 상품에 연결한다 | 채택 | 최혜지, 조준형, Claude(AI) | 2026-11-29 |
 | [0051](0051-app-new-logo.md) | 앱 아이콘(심볼만)·시작 모션("포착")·밝은 화면 로고를 새 로고로 바꾼다(디자인 시스템 v1.0) | 채택 | 조준형, Claude(AI) | 2026-12-01 |
 | [0052](0052-design-system-doc.md) | 새 로고 기준 디자인 시스템 문서(PDF·HTML·생성 스크립트)를 docs/design-system에 둔다 | 채택 | 조준형, Claude(AI) | 2026-12-01 |
+| [0053](0053-app-web-build.md) | 앱(Expo)을 웹에서도 돌게 해, 휴대폰 브라우저에서 앱과 같은 화면을 쓴다 | 제안 | 조준형, Claude(AI) | 2026-12-02 |
+| [0054](0054-web-app-route.md) | 휴대폰으로 웹 첫 화면에 오면 /app(앱 웹 빌드)으로 보낸다 | 제안 | 조준형, Claude(AI) | 2026-12-02 |

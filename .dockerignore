@@ -1,0 +1,12 @@
+# web 서비스(apps/web/Dockerfile)가 레포 루트에서 빌드한다. 필요한 것은 apps/web과 apps/app뿐이다.
+*
+!apps/web
+!apps/app
+**/node_modules
+**/.next
+**/.expo
+**/dist
+**/.env*
+!**/.env.example
+apps/app/android
+apps/app/ios
