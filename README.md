@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="apps/app/assets/brand/icon-dark.png" width="88" alt="AIGO 로고" />
+  <img src="apps/app/assets/brand/app-icon.png" width="88" alt="AIGO 로고" />
 </p>
 
 <h1 align="center">AIGO</h1>
@@ -83,7 +83,7 @@ AIGO는 서비스 이름이고, **DashPi**는 AIGO가 판매하는 블랙박스 
 | 영상 업로드, 분석 진행 표시, 레포트, 근거 장면 이동 | 운영 중 | 위 시나리오(실제 AI 호출 포함) |
 | 충돌 추정(소리와 흔들림으로 충돌을 알아챔) | 운영 중 | 평가 영상으로 측정. 아래 표 참고 |
 | 관련 법규·참고 판례 표시 | 운영 중 | 앱 개발 빌드에서 화면 확인. 운영 웹 화면 확인은 남음 |
-| Android 앱(현장 모드 질문 카드형 안내, 구간 자르기, 공유받기, PDF, 알림 목록, 움직이는 분석 진행 화면, 내 분석 여러 개 지우기) | APK v0.3.7 배포 | 에뮬레이터에서 화면 확인. 현장 모드는 질문 흐름, 고속도로·연기·불 안내, 112 전화 앱 열림까지 확인. iOS는 미지원 |
+| Android 앱(현장 모드 질문 카드형 안내, 구간 자르기, 공유받기, PDF, 알림 목록, 움직이는 분석 진행 화면, 내 분석 여러 개 지우기, 새 로고 아이콘·시작 모션) | APK v0.3.8 배포 | 에뮬레이터에서 화면 확인. 현장 모드는 질문 흐름, 고속도로·연기·불 안내, 112 전화 앱 열림까지 확인. iOS는 미지원 |
 | 분석 완료 알림 | 코드 있음 | 실제 알림 수신은 알림 서비스(EAS·FCM) 설정 뒤 확인 |
 | DashPi 블랙박스 자동 업로드 | 운영 중 | 실제 Pi에서 사고 분석 버튼 → 클립 업로드 → 분석 완료, 웹 목록·상세의 DashPi 배지까지 확인(2026-11-18, 테스트 계정). 앱 화면 확인은 남음 |
 | 실제 결제, 배송, 스토어 출시 | 하지 않음 | 캡스톤 범위 밖 |
@@ -201,7 +201,7 @@ npx expo start --dev-client
 
 - 네이티브 패키지를 추가한 뒤에는 `rm -rf android`로 지우고 다시 빌드합니다.
 - 앱 디자인 시스템: 색·간격·글자는 `src/theme.ts`, 공용 부품은 `src/components/ui/`. 화면은 이 둘만 쓰고 색 값을 직접 적지 않습니다. [ADR 0018](docs/adr/0018-app-design.md)
-- 로고·아이콘·스플래시는 `assets/brand/source` 원본에서 만듭니다: `cd apps/app && uv run --with numpy --with pillow python -I scripts/brand.py`
+- 로고·아이콘·스플래시는 `assets/brand/source/logo.png` 원본에서 만듭니다: `cd apps/app && uv run --with numpy --with pillow python -I scripts/brand.py`
 
 ### 테스트
 

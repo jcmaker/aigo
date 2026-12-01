@@ -1,12 +1,12 @@
 import { Image } from 'react-native';
 
-// 가로 로고(2172x724). 밝은 바탕용.
-export function Wordmark({ height = 40 }: { height?: number }) {
+// 가로 로고(756x237, 남색 글자 + 빨간 점). 밝은 바탕용.
+export function Wordmark({ height = 34 }: { height?: number }) {
   return (
     <Image
       accessibilityLabel="AIGO"
-      source={require('../../assets/brand/wordmark-dark.png')}
-      style={{ height, width: height * 3, alignSelf: 'flex-start' }}
+      source={require('../../assets/brand/logo-navy.png')}
+      style={{ height, width: (height * 756) / 237, alignSelf: 'flex-start' }}
       resizeMode="contain"
     />
   );

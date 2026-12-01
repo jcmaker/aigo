@@ -1,4 +1,4 @@
-# PR 가드레일 (ADR 0001, 0003)
+# PR 가드레일 (ADR 0001, 0003, 0048)
 # pull_request_target이라 항상 기준 브랜치(dev/main)의 검사 스크립트를 쓴다.
 # PR 쪽 코드는 받아 오거나 실행하지 않는다. 바뀐 파일 목록과 본문만 API로 읽는다.
 name: PR 가드레일
@@ -32,8 +32,20 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files" --paginate \
             -q '.[] | "\(.status)\t\(.filename)"' > "$RUNNER_TEMP/files.txt"
           cat "$RUNNER_TEMP/files.txt"
+      - name: 판넬 ADR 내용 받기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          # 새로 추가된 panel/adr/ 파일을 글자로만 받는다. 실행하지 않는다.
+          mkdir -p "$RUNNER_TEMP/panel-adr"
+          grep -P '^(added|renamed)\tpanel/adr/\d{4}-[^/]+\.md$' "$RUNNER_TEMP/files.txt" | cut -f2 | while read -r f; do
+            gh api "repos/$HEAD_REPO/contents/$f?ref=$HEAD_SHA" -H "Accept: application/vnd.github.raw" > "$RUNNER_TEMP/panel-adr/$(basename "$f")"
+          done
       - name: 검사
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           PR_BODY: ${{ github.event.pull_request.body }}
+          PANEL_ADR_DIR: ${{ runner.temp }}/panel-adr
         run: CHANGED_FILES="$(cat "$RUNNER_TEMP/files.txt")" python3 .github/scripts/pr_guardrail.py

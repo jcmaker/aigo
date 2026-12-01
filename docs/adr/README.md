@@ -67,4 +67,7 @@ ADR(Architecture Decision Record)은 "무엇을, 왜, 누가 바꿨는지" 남�
 | [0045](0045-app-failure-text-tone.md) | 분석 실패 안내 문구를 "~어요"로 맞춘다 | 제안 | 최혜지, Claude(AI) | 2026-11-23 |
 | [0046](0046-panel-a2-gtec-fair.md) | GTEC 전시 A2 판넬을 `panel/`에 두고, 판넬 문구·디자인 결정(AIGO 표기, 과실 범위, 검정·빨강)을 기록한다 | 채택 | 조준형, Claude(AI) | 2026-11-29 |
 | [0047](0047-panel-v6-betterposter.md) | 전시 판넬을 #betterposter 구성(v6)으로 바꾼다: 핵심 문장과 증거가 판넬의 약 45%, 01~04는 짧게, 나머지는 오른쪽 칸으로 | 채택 | 조준형, Claude(AI) | 2026-11-29 |
-| [0049](0049-web-dashpi-pro-photo.md) | 웹의 DashPi 프로 상품 사진으로 쓸 v2 단말기 사진(`dashpi-pro.webp`)을 추가한다(상품 정보 연결은 관리자 요청) | 제안 | 최혜지, Claude(AI) | 2026-11-29 |
+| [0048](0048-panel-auto-merge.md) | 판넬만 바꾼 main PR은 검사가 통과하면 자동 머지하고, 레퍼런스·넣을 내용·근거를 panel/adr에 남긴다 | 채택 | 조준형, Claude(AI) | 2026-11-29 |
+| [0049](0049-auto-sync-dev.md) | main에 들어온 커밋은 관리자 토큰으로 dev에 자동으로 머지해 두 브랜치를 맞춘다 | 채택 | 조준형, Claude(AI) | 2026-11-29 |
+| [0050](0050-web-dashpi-pro-photo.md) | 웹의 DashPi 프로 상품 사진으로 쓸 v2 단말기 사진(`dashpi-pro.webp`)을 추가하고 프로 상품에 연결한다 | 채택 | 최혜지, 조준형, Claude(AI) | 2026-11-29 |
+| [0051](0051-app-new-logo.md) | 앱 아이콘(심볼만)·시작 모션("포착")·밝은 화면 로고를 새 로고로 바꾼다(디자인 시스템 v1.0) | 채택 | 조준형, Claude(AI) | 2026-12-01 |

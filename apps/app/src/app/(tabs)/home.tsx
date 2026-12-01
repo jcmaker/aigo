@@ -86,7 +86,7 @@ export default function HomeScreen() {
   return (
     <Screen scroll tabInset style={{ flexGrow: 1 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <Wordmark height={32} />
+        <Wordmark height={28} />
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={unread ? '알림, 새 알림 있음' : '알림'}
