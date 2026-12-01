@@ -3,7 +3,7 @@
 - 상태: 채택
 - 날짜: 2026-12-01
 - 변경 작업자: 조준형 (jcmaker), Claude(AI)
-- 관련 PR: #번호
+- 관련 PR: #117
 
 ## 작업 내용
 - 원본: `apps/app/assets/brand/source/logo.png`(새 로고 1024px) 하나. 예전 원본 3개와 생성물(`icon-dark`, `layer-*`, `wordtext-light`, `wordmark-dark`)은 지운다.
