@@ -76,3 +76,4 @@ ADR(Architecture Decision Record)은 "무엇을, 왜, 누가 바꿨는지" 남�
 | [0054](0054-web-app-route.md) | 휴대폰으로 웹 첫 화면에 오면 /app(앱 웹 빌드)으로 보낸다 | 제안 | 조준형, Claude(AI) | 2026-12-02 |
 | [0055](0055-app-web-notify-copy.md) | 웹에서는 "분석이 끝나면 알림을 보내요" 대신 "끝나면 내 분석에서 바로 볼 수 있어요"라고 쓴다 | 채택 | 조준형, Claude(AI) | 2026-12-02 |
 | [0056](0056-deploy-web-on-app-change.md) | 앱(apps/app)이나 루트 .dockerignore가 바뀌어도 web을 배포한다 | 채택 | 조준형, Claude(AI) | 2026-12-02 |
+| [0057](0057-home-recent-skeleton.md) | 홈 "최근 분석" 자리에 스켈레톤을 둬서 아래 카드가 늦게 밀리지 않게 한다 | 제안 | 조준형, Claude(AI) | 2026-12-02 |
