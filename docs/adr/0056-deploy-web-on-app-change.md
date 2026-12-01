@@ -3,7 +3,7 @@
 - 상태: 채택
 - 날짜: 2026-12-02
 - 변경 작업자: 조준형 (jcmaker), Claude(AI)
-- 관련 PR: (이 PR)
+- 관련 PR: #128
 
 ## 작업 내용
 - `.github/workflows/deploy.yml`: web 배포 조건을 `^apps/web/`에서 `^(apps/(web|app)/|\.dockerignore$)`로 넓힌다.
