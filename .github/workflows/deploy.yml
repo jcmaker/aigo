@@ -64,7 +64,8 @@ jobs:
             echo "$changed"
             api=false; web=false
             echo "$changed" | grep -q '^apps/api/' && api=true
-            echo "$changed" | grep -q '^apps/web/' && web=true
+            # web 이미지는 앱의 웹 빌드(/app)도 담는다(ADR 0054). 앱이나 루트 .dockerignore가 바뀌어도 web을 배포한다(ADR 0056).
+            echo "$changed" | grep -qE '^(apps/(web|app)/|\.dockerignore$)' && web=true
           fi
           echo "api=$api" >> "$GITHUB_OUTPUT"
           echo "web=$web" >> "$GITHUB_OUTPUT"
